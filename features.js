@@ -46,7 +46,7 @@ const R=[
 [/report|submit|incident/,['To report: <a href="report.html">open the report form</a> (log in with a verified email), pick a category, add the date and a description, then submit. You get a report ID.','Log in, open the <a href="report.html">report form</a>, fill in the details and submit. Keep your report ID to track it.']],
 [/thank|bye/,['You are welcome. Stay safe online!','Any time. Stay safe!']]
 ];
-const reply=t=>{t=t.toLowerCase();for(const [r,a] of R)if(r.test(t))return pk(a);return pk(['I am not sure about that. Try a topic below, or use the <a href="contact.html">contact page</a>.','I did not catch that. Ask about reporting, phishing, passwords or tips.','Hmm, I cannot answer that one. Pick a topic below or ask for a tip.'])};
+const reply=t=>{t=t.toLowerCase();const kb=window.csKb&&window.csKb(t);if(kb)return kb;for(const [r,a] of R)if(r.test(t))return pk(a);return pk(['I am not sure about that. Try a topic below, or use the <a href="contact.html">contact page</a>.','I did not catch that. Ask about reporting, phishing, passwords or tips.','Hmm, I cannot answer that one. I can explain topics such as malware, firewalls, phishing, encryption and VPNs.'])};
 const b=document.createElement('button');
 b.id='cb';b.type='button';b.textContent='Ask Jahsey';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','cp');
 const p=document.createElement('div');
@@ -63,7 +63,7 @@ t.querySelector('span').onclick=()=>toggle(true);
 const log=$('#cl');
 function add(t,c,html){const d=document.createElement('div');d.className='m '+c;if(html)d.innerHTML=t;else d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight}
 function ask(t){t=t.trim();if(!t)return;add(t,'u');setTimeout(()=>{add(reply(t),'b',true);chips()},250)}
-const CH=['How do I report?','Spot phishing','Lost device','Track my report','Take the quiz','Give me a tip','Watch an animation','Is my data private?','Hacked account','Attach evidence?','Customize the page'];
+const CH=['How do I report?','Spot phishing','Lost device','Track my report','Take the quiz','Give me a tip','Watch an animation','Is my data private?','Hacked account','Attach evidence?','Customize the page','Types of malware','What is a firewall?','What is phishing?'];
 function chips(){const c=$('#cc');c.innerHTML='';sh2(CH).slice(0,5).forEach(t=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=()=>ask(t);c.append(x)})}
 chips();
 function toggle(o){p.hidden=!o;if(o)t.hidden=true;b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Ask Jahsey';if(o){if(!log.children.length)add('Hi, I am Jahsey, the CyberShield virtual assistant. Ask me about reporting incidents, accounts or staying safe online.','b');$('#cbi').focus()}}
