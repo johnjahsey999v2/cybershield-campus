@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b6e63"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><title>Report an incident - CyberShield Campus</title><link rel="icon" href="shield.svg"><link rel="stylesheet" href="style.css?v=7"><script>try{var p=JSON.parse(localStorage.getItem("cs_a11y")||"{}"),d=document.documentElement;if(p.th&&p.th!="auto")d.dataset.theme=p.th;if(p.ac&&p.ac!="teal")d.dataset.accent=p.ac;if(p.fo&&p.fo!="default")d.dataset.font=p.fo;if(p.sp&&p.sp!="normal")d.dataset.space=p.sp;if(p.fs)d.style.setProperty("--fs",p.fs);if(p.hc)d.classList.add("hc")}catch(e){}</script><script type="module" src="script.js"></script><script src="extras.js?v=7" defer></script><script src="features.js?v=7" defer></script></head>
+<body data-page="report"><a class="skip" href="#main">Skip to content</a>
+<header><div class="bar"><a class="brand" href="index.html"><img src="shield.svg" alt="">CyberShield</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"></nav></div></header>
+<main id="main" class="form"><h1>Report an incident</h1><p class="hint">Takes under three minutes.</p>
+<form id="rf" novalidate><label for="cat">Category</label><select id="cat"></select><label for="sev">Severity</label><select id="sev"><option value="">Select severity</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select><p class="hint">Low: minor issue. Critical: data or accounts are at risk right now.</p>
+<label for="dt">Date of incident</label><input id="dt" type="date">
+<label for="ds">What happened?</label><textarea id="ds" rows="5" maxlength="500"></textarea><p class="count" id="cnt">0 / 500</p>
+<label for="fl">Evidence (optional)</label><input id="fl" type="file">
+<label class="chk" style="margin-top:16px"><input id="ok" type="checkbox">The details above are accurate</label>
+<p id="rm" role="alert" hidden></p><button class="btn">Submit report</button></form>
+</main>
+<footer><nav class="fl" aria-label="Footer"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="quiz.html">Quiz</a><a href="learn.html">Stories</a><a href="privacy.html">Privacy</a><a href="https://github.com/Johnjahsey999v2/cybershield-campus/blob/main/LICENSE" rel="noopener">Licence</a></nav><p>&copy; 2027 CyberShield Campus. Source code under the MIT Licence.<br>Web Technologies individual project</p></footer>
+</body></html>
