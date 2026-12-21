@@ -151,3 +151,25 @@ guard({f:'#rf',m:'#rm',k:'cs_g_rep',re:/Report submitted/i,max:3,w:3e5,b:6e4});
 if(pg==='report'||pg==='dash')setTimeout(()=>{try{L.removeItem('cs_g_login')}catch(e){}},1500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
+(function(){
+if(window.__mn)return;window.__mn=1;
+const mb=document.getElementById('menu'),nv=document.getElementById('nav');
+if(!mb||!nv)return;
+mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+try{
+ const c=JSON.parse(localStorage.getItem('cs_nav')||'null');
+ if(!nv.children.length){
+  const pg=document.body.dataset.page,Ls=[['index.html','Home','home'],['index.html#tips','Tips','']];
+  if(c){Ls.push(['report.html','Report','report'],['dashboard.html',c.role==='admin'?'Dashboard':'My reports','dash']);if(c.role==='admin')Ls.push(['analytics.html','Analytics','analytics'])}
+  else Ls.push(['login.html','Log in','login']);
+  nv.innerHTML=Ls.map(l=>'<a href="'+l[0]+'"'+(l[2]===pg?' aria-current="page"':'')+'>'+l[1]+'</a>').join('');
+ }
+}catch(e){}
+new MutationObserver(()=>{
+ const t=nv.textContent;let c;
+ if(/Log out/.test(t))c={role:/Dashboard/.test(t)?'admin':'reporter'};
+ else if(/Log in/.test(t))c=null;
+ else return;
+ try{c?localStorage.setItem('cs_nav',JSON.stringify(c)):localStorage.removeItem('cs_nav')}catch(e){}
+}).observe(nv,{childList:true});
+})();
