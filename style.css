@@ -180,3 +180,4 @@ html,body{max-width:100%}
 #nav a[aria-current]{border-left:3px solid var(--p);padding-left:12px;background:var(--th)}
 @keyframes dn{from{opacity:0;transform:translateY(-6px)}}
 @media(min-width:720px){#nav{position:static;background:none;border:0;box-shadow:none;padding:0}#nav.open{animation:none}#nav a{padding:8px 0;border:0;font-size:1rem}#nav a[aria-current]{border:0;padding-left:0;background:none}}
+footer{padding-bottom:96px}
