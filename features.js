@@ -198,3 +198,10 @@ document.addEventListener('submit',e=>{
  if(r){e.preventDefault();e.stopImmediatePropagation();say(r)}
 },true);
 })();
+(function(){
+const dt=document.getElementById('dt');
+if(!dt||!document.getElementById('rf'))return;
+const d=new Date(),p=n=>String(n).padStart(2,'0'),today=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+dt.setAttribute('max',today);
+Object.defineProperty(dt,'max',{get:()=>today,set:()=>{},configurable:true});
+})();
