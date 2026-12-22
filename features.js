@@ -173,3 +173,28 @@ new MutationObserver(()=>{
  try{c?localStorage.setItem('cs_nav',JSON.stringify(c)):localStorage.removeItem('cs_nav')}catch(e){}
 }).observe(nv,{childList:true});
 })();
+(function(){
+if(window.__rf)return;window.__rf=1;
+const f=document.getElementById('rf');
+if(!f)return;
+const fl=document.getElementById('fl'),dt=document.getElementById('dt'),m=document.getElementById('rm');
+const OK=/^[A-Za-z0-9 ._()-]{1,100}\.(png|jpe?g|pdf|txt)$/i,RISKY=/\.(exe|bat|cmd|com|scr|msi|js|vbs|sh|apk|jar|php|html?|torrent|zip|rar)(\.|$)/i;
+const say=t=>{m.textContent=t;m.className='msg bad';m.hidden=false};
+const y=new Date();y.setFullYear(y.getFullYear()-3);
+dt.min=y.toISOString().slice(0,10);
+fl.accept='.png,.jpg,.jpeg,.pdf,.txt';
+const fileErr=()=>{
+ const x=fl.files[0];
+ if(!x)return '';
+ if(!OK.test(x.name)||RISKY.test(x.name))return 'This file type or name is not allowed. Use a PNG, JPG, PDF or TXT file with a simple name (letters, numbers, spaces, dots, dashes and brackets).';
+ if(x.size>5*1024*1024)return 'The file is larger than 5 MB.';
+ return '';
+};
+const dateErr=()=>dt.value&&dt.value<dt.min?'The incident date cannot be more than 3 years ago.':'';
+fl.addEventListener('change',()=>{const e=fileErr();if(e){say(e);fl.value=''}});
+document.addEventListener('submit',e=>{
+ if(e.target!==f)return;
+ const r=fileErr()||dateErr();
+ if(r){e.preventDefault();e.stopImmediatePropagation();say(r)}
+},true);
+})();
